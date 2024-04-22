@@ -35,3 +35,12 @@ Database:
 + Registration
 + CRUD môn học và tài liệu
 + Satistics 
+
+# Web Deployment:
++ Deploy web on Heroku
++ Link (URL) project on Heroku
+
+Note: Nộp bài tập lớn:
++ Báo cáo (Report, deployment link)
++ Slides
++ Source codes (before deployment)
