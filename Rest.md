@@ -1,5 +1,7 @@
 # Code Error of REST
+systemConfig.php. File này có nhiệm vụ mở cổng giao tiếp với MySQL và định nghĩa các HTTP statu codes trả về khi bạn thao tác với server (link tham khảo về chúng đây:
 ```
+class systemConfig {
 
 function getStatusCodeMeeage($status){
 $codes = Array(
@@ -49,9 +51,8 @@ $codes = Array(
 return (isset($codes[$status])) ? $codes[$status] : ”;
 }
 
-```
-## Trả về response using HTTP header
-```
+/// Trả về response using HTTP header
+
 function sendResponse($status = 200, $body = ”, $content_type = ‘text/html’)
 {
 $status_header = ‘HTTP/1.1 ‘ . $status . ‘ ‘ . $this->getStatusCodeMeeage($status);
@@ -59,6 +60,65 @@ header($status_header);
 header(‘Content-type: ‘ . $content_type);
 echo $body;
 }
+//Dinh nghia connect to db
+
+}
+```
+
+## Test rest with DB
+
+```
+<?php
+
+include(“../testExample/config/systemConfig.php”);
+class imageResources {
+private $dbReference;
+var $dbConnect;
+var $result;
+
+function __construct(){
+
+}
+
+function __destruct(){
+
+}
+
+//get images
+function getAllImageResource(){
+$this->dbReference = new systemConfig();
+$this->dbConnect = $this->dbReference->connectDB();
+if ($this->dbConnect == NULL) {
+$this->dbReference->sendResponse(503,'{“error_message”:’.$this->dbReference->getStatusCodeMeeage(503).’}’);
+}else{
+
+$sql = “SELECT * FROM xxx”;
+$number_per_page = $_POST[“number_per_page”];
+$page = ($_POST[“page”]-1)*$number_per_page +1;
+$page_next = $_POST[“page”]*$number_per_page;
+//echo “$page”;
+
+
+$this->result = $this->dbConnect->query($sql);
+if($this->result->num_rows > 0){
+// output data of each row
+$resultSet = array();
+while($row = $this->result->fetch_assoc()) {
+$resultSet[] = $row;
+}
+$this->dbReference->sendResponse(200,'{“items”:’.json_encode($resultSet).’}’);
+}else{
+//echo “0 results”;
+$this->dbReference->sendResponse(200,'{“items”:null}’);
+}
+
+}
+}
+}
+
+>
+
+
 ```
 # Reference:
 
