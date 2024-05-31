@@ -50,6 +50,16 @@ return (isset($codes[$status])) ? $codes[$status] : ”;
 }
 
 ```
+## Trả về response using HTTP header
+```
+function sendResponse($status = 200, $body = ”, $content_type = ‘text/html’)
+{
+$status_header = ‘HTTP/1.1 ‘ . $status . ‘ ‘ . $this->getStatusCodeMeeage($status);
+header($status_header);
+header(‘Content-type: ‘ . $content_type);
+echo $body;
+}
+```
 # Reference:
 
 1. https://viblo.asia/p/tao-mot-restful-api-don-gian-voi-php-va-mysql-gAm5ywzqZdb
